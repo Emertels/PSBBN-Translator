@@ -1,6 +1,6 @@
 ﻿<#
 ========================================================================================
-PSBBN README TRANSLATOR - V1.1 [v1.1.0]
+PSBBN README TRANSLATOR - V1.2 [v1.2.0]
 Author: Emerson Teles (CosmicScale)
 Standalone Modular Implementation (40 Languages, Self-Contained)
 ========================================================================================
@@ -4791,6 +4791,8 @@ function Apply-TermReplacements($text, $targetLangObj, [bool]$isChangelog = $fal
     $res = $res -replace '(?i)XYZ\s*(_\s*)?ATA_?BDM[A-Z0-9_]*', 'ATA BDM Assault'
     $res = $res -replace '(?i)XYZ[A-Z0-9_]*NAVIGA[A-Z0-9_]*', 'Navigator Menu'
     $res = $res -replace '(?i)XYZ\s*(_\s*)?HOSDMENU[A-Z0-9_]*', 'HOSDMenu'
+    $res = $res -replace '(?i)XYZ\s*(_\s*)?EMBER\s*(_\s*)?XYZ', 'Ember'
+    $res = $res -replace '(?i)XYZ\s*(_\s*)?RETRO_?ACHIEVEMENTS\s*(_\s*)?XYZ', 'RetroAchievements'
 
     # Developer Name (CosmicScale) - Never translate in any language
     $res = $res -replace 'XYZ\s*(_\s*)?COSMIC_?SCALE\s*(_\s*)?XYZ', 'CosmicScale'
@@ -4807,6 +4809,8 @@ function Apply-TermReplacements($text, $targetLangObj, [bool]$isChangelog = $fal
 
     # Fail-safe tokens sweep
     $res = $res -replace '(?i)XYZ\s*(_\s*)?COSMIC[A-Z0-9_]*', 'CosmicScale'
+    $res = $res -replace '(?i)XYZ\s*(_\s*)?EMBER[A-Z0-9_]*', 'Ember'
+    $res = $res -replace '(?i)XYZ\s*(_\s*)?RETRO_?ACHIEVEMENTS[A-Z0-9_]*', 'RetroAchievements'
     $res = $res -replace '(?i)XYZ\s*(_\s*)?BTN_?START[A-Z0-9_]*', 'START'
     $res = $res -replace '(?i)XYZ\s*(_\s*)?BTN_?SELECT[A-Z0-9_]*', 'SELECT'
 
@@ -4883,6 +4887,8 @@ function Protect-TermsBeforeTranslation([string]$text) {
     $c = $c -replace 'OSDMenu MBR', 'XYZ_OSDMENU_MBR_XYZ'
     $c = $c -replace 'PSBBN Launcher for Windows', 'XYZ_PSBBN_LAUNCH_WIN_XYZ'
     $c = $c -replace '\bHOSDMenu\b', 'XYZ_HOSDMENU_XYZ'
+    $c = $c -creplace '\bEmber\b', 'XYZ_EMBER_XYZ'
+    $c = $c -replace '\bRetroAchievements\b', 'XYZ_RETRO_ACHIEVEMENTS_XYZ'
     $c = $c -replace '\bPSBBN\b', 'XYZ_PSBBN_TOKEN_XYZ'
     $c = $c -replace 'Navigator Menu', 'XYZ_NAVIGATOR_MENU_XYZ'
     $c = $c -replace 'ATA BDM Assault', 'XYZ_ATA_BDM_ASSAULT_XYZ'
@@ -4979,6 +4985,8 @@ function Restore-MarkdownTokens([string]$text, $map) {
 
     # 5. Restore Developer Name (CosmicScale)
     $c = $c -replace '(?i)XYZ\s*(_\s*)?COSMIC_?SCALE\s*(_\s*)?XYZ', 'CosmicScale'
+    $c = $c -replace '(?i)XYZ\s*(_\s*)?EMBER\s*(_\s*)?XYZ', 'Ember'
+    $c = $c -replace '(?i)XYZ\s*(_\s*)?RETRO_?ACHIEVEMENTS\s*(_\s*)?XYZ', 'RetroAchievements'
 
     # 6. Restore Controller Buttons (START / SELECT)
     $c = $c -replace '(?i)XYZ\s*(_\s*)?BTN_?START\s*(_\s*)?XYZ', 'START'
