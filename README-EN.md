@@ -11,6 +11,7 @@
 [![PlayStation 2](https://img.shields.io/badge/Platform-PlayStation%202-003791?logo=playstation&logoColor=white)](https://en.wikipedia.org/wiki/PlayStation_2)
 [![PSBBN](https://img.shields.io/badge/OS-PSBBN%20v0.32-blue.svg)](https://github.com/CosmicScale/PSBBN-Definitive-Project)
 [![Languages](https://img.shields.io/badge/Languages-40%20Supported-success.svg)](#-global-40-languages-matrix)
+[![Version](https://img.shields.io/badge/Version-v1.3.0-orange.svg)](#-version-history-changelog)
 [![PowerShell](https://img.shields.io/badge/PowerShell-5.1%20%2B-blue?logo=powershell&logoColor=white)](https://microsoft.com/powershell)
 [![Author](https://img.shields.io/badge/Author-Emerson%20Teles-blueviolet)](https://github.com/Emertels)
 
@@ -39,7 +40,7 @@ The suite translates, formats, verifies, and packages the entire PSBBN operating
 
 * **Unified Master Dashboard & 6 Standalone Submodules:**
   Execute the complete suite via the interactive central dashboard (`PSBBN-Translator.bat` / `PSBBN-Translator.ps1`) or run any of the 6 specialized submodules independently:
-  1. `System PSBBN`: Core PS2 OS files (XML dialogs, user guides, NetFront/ATOK HTML, and `bnupdate.tar.gz` package generation).
+  1. `System PSBBN`: Core PS2 OS files (XML dialogs, user guides, NetFront/ATOK HTML, and `bbnupdate.tar.gz` package generation).
   2. `Script PSBBN`: Linux/WSL installer UI strings (`eng.txt`) with strict line length enforcement.
   3. `Launcher Windows`: Windows launcher configuration, multi-language auto-detection, and dynamic real-time key translation.
   4. `Changelog Main`: Official installer release notes and master changelog.
@@ -50,6 +51,10 @@ The suite translates, formats, verifies, and packages the entire PSBBN operating
   * Prior to translating, every module automatically contacts the official GitHub repository (`CosmicScale/PSBBN-Definitive-Project` / `CosmicScale/PSBBN-Definitive-English-Patch`) to download the latest official version.
   * Displays informative status `[i] Baixando a versão oficial mais recente do GitHub...` (localized) and replaces the local input file.
   * Gracefully falls back to the existing local copy only if GitHub or internet connectivity is unavailable.
+  * `System PSBBN` now uses the `eng/` source from the [Language Packs repository](https://github.com/CosmicScale/PSBBN-Definitive-Project-Language-Packs), records a SHA-256 tree fingerprint, and preserves prior output when that source changes.
+  * Downloads show a percentage bar, size in KB, and real-time speed in KB/s.
+  * Press `Esc` during a download or translation to cancel, remove downloaded files, and return to the menu. A retry starts over.
+  * Downloaded sources are temporary and removed after processing; local fallback files and results in `output/` are preserved.
 
 * **Automatic Working Cache Purge & Persistent Dictionary Preservation:**
   * Translators automatically clean up intermediate working cache files (`cache_*.json`) upon completion, keeping disk footprint minimal and eliminating stale translation cache.
@@ -109,20 +114,20 @@ The suite translates, formats, verifies, and packages the entire PSBBN operating
 
 * **PS2 Hardware Native Compatibility:**
   * **Dual-Encoding Architecture:** Guarantees all PS2 XML/HTML files are encoded in UTF-8 **without BOM** (preventing Emotion Engine XML parser boot crashes), while PowerShell scripts use UTF-8 **with BOM** (preventing ANSI codepage corruption).
-  * **POSIX 0755 Binary Injection:** Injects POSIX executable permissions (`-rwxr-xr-x`) into `bnupdate.tar.gz` for `./opt0/bn/bin/bn` via pure PowerShell byte-level tar header manipulation on Windows, resolving `Permission Denied (errno 13)` without requiring WSL or Linux tools.
+  * **POSIX 0755 Binary Injection:** Injects POSIX executable permissions (`-rwxr-xr-x`) into `bbnupdate.tar.gz` for `./opt0/bn/bin/bn` via pure PowerShell byte-level tar header manipulation on Windows, resolving `Permission Denied (errno 13)` without requiring WSL or Linux tools.
 
 * **Intelligent User Guide Reconstruction (`opt0/bn/script/guide`):**
   Concatenates fragmented `<LINE>` tags into complete sentences before translation, reflowing post-translation with balanced margins ($\le 52$ characters), 2-space hanging indents, dynamic `<TEXTAREA>` header sizing (`visible` and `scrollbar`), and zero orphaned words (`video.`, `at`).
 
 * **Targeted XML Repair & Universal Attribute Quote Normalization:**
   * Fixes upstream quotes in error.xml:13 without stripping or corrupting valid XML attributes (subgroup="info_item").
-  * Automatically normalizes single-quoted attributes (alue='...') to standard double-quoted attributes (alue="..."), completely eliminating XML syntax breakages caused by natural apostrophes and elisions in languages like Italian (d'accordo, l'avvio, dell'unitÃ ), French (l'Ã©cran), Catalan, and English.
+  * Automatically normalizes single-quoted attributes (value='...') to standard double-quoted attributes (value="..."), completely eliminating XML syntax breakages caused by natural apostrophes and elisions in languages like Italian (d'accordo, l'avvio, dell'unità), French (l'écran), Catalan, and English.
 
 * **Deep 40-Language Gaming Glossary:**
   Protects PS2 community brands (`Open PS2 Loader`, `APA-Jail`, `Save Application System`, `In-Game Reset`, `Virtual Memory Cards`, `VMC Groups`, `Game and App Installer`) and hardware switches (`MAIN POWER`, `ON/STANDBY/RESET`) from literal translation blunders across Tagalog, Arabic, Russian, Japanese, etc.
 
 * **Terminal Script Line-Fitting ($\le 104$ chars):**
-  4-tier abbreviation and trimming algorithm ensuring all 458 installer UI strings fit cleanly within Linux/WSL dialog boxes.
+  4-tier abbreviation and trimming algorithm ensuring all installer UI strings fit cleanly within Linux/WSL dialog boxes.
 
 * **Rock-Solid Syntax & Clean Footprint:**
   100% of scripts achieve **0 AST syntax parser errors** verified via PowerShell AST, with an optimized codebase (~350 KB for master script).
@@ -194,13 +199,31 @@ powershell.exe -ExecutionPolicy Bypass -File "Readme\Translate-README.ps1"
 
 ## 📜 Version History (Changelog)
 
+### [v1.3.0] — 2026-12-12
+
+* **Official System PSBBN Source (`Language Packs`):** Automatic Codeload download of the `eng/` directory from `CosmicScale/PSBBN-Definitive-Project-Language-Packs`, tracking `SHA-256` revisions in `output/.source-version` with automatic backup in `output/.history`.
+* **Tool Names & Main Banner:** All 6 tool names standardized in English across all 40 languages, with `[ By Emerson Teles ]` shown exclusively on the main suite banner.
+* **Unified Architecture:** English source download, extraction, and hashing routines are unified directly inside `PSBBN-Translator.ps1` and `System PSBBN/Translate-System-PSBBN.ps1` with no loose helper scripts.
+* **Real-Time Progress (KB and KB/s):** All downloads display a percentage bar, received/total size in `KB`, and live transfer speed in `KB/s`.
+* **Instant `Esc` Cancellation:** Pressing `Esc` during downloads or translations aborts the active operation, removes partial/temporary downloaded files, and returns to the main menu.
+* **Automatic `input/` Cleanup:** Downloaded source files are automatically removed after completion or cancellation while preserving local fallback files and `output/` results.
+* **Protected Terms & Localized UI:** Added translation protection for `Ember`, `RetroAchievements`, and `RiptOPL`, localized headers/warnings across all 40 languages, and removed fixed line counts from UI descriptions.
+
+---
+
+### [v1.2.0] — 2026-11-28
+
+* **Term Protection (CosmicScale Feedback):** Added protection to prevent translating `Ember` and `RetroAchievements` across documentation and suite texts.
+
+---
+
 ### [v1.1.0] — 2026-09-28
 
 * **🎮 PlayStation Controller Physical Buttons Protection (START & SELECT):**
   * Intelligent differentiation between hardware controller buttons and natural language verbs/menus across all 40 languages.
   * Uppercase buttons (START, SELECT) and controller button combinations (SELECT + START + L1, L1 + ... + START) remain strictly in English, exactly as stamped on original Sony hardware worldwide.
   * Natural verbs and phrases (To start a graphical interface..., Select which titles appear..., Start menu, Start Mode) localize smoothly and naturally.
-  * Post-translation fail-safe sweeps prevent button combinations or qualifiers like otón START from being localized to INICIO or SELECCIONAR.
+  * Post-translation fail-safe sweeps prevent button combinations or qualifiers like botón START from being localized to INICIO or SELECCIONAR.
 
 * **👤 Developer Name Immunity (CosmicScale):**
   * The upstream developer and reverse engineer's name **CosmicScale** (or **Cosmic Scale**) is strictly shielded across all 6 submodules and the master suite, preventing literal translation errors (e.g., *"Escala Cósmica"*, *"Kosmische Skala"*, *"Échelle Cosmique"*).
@@ -221,7 +244,7 @@ powershell.exe -ExecutionPolicy Bypass -File "Readme\Translate-README.ps1"
 
 ### [v1.0.0] — 2026-09-25
 * Official launch of the PSBBN Multilingual Translation Suite supporting 40 languages and 6 integrated modules.
-* Direct Windows POSIX 0755 binary permission injection for nupdate.tar.gz.
+* Direct Windows POSIX 0755 binary permission injection for bnupdate.tar.gz.
 * Universal quote normalization for XML attributes with apostrophe/elision immunity in Romance languages.
 
 ## 👨‍💻 Credits & Acknowledgments

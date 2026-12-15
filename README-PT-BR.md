@@ -42,7 +42,7 @@ A suíte traduz, formata, verifica e empacota todo o sistema operacional PSBBN, 
 
 * **Painel Mestre Unificado & 6 Submódulos Autônomos:**
   Execute a suíte completa através do painel interativo central (`PSBBN-Translator.bat` / `PSBBN-Translator.ps1`) ou execute qualquer um dos 6 submódulos especializados de forma independente:
-  1. `System PSBBN`: Arquivos centrais do SO do PS2 (diálogos XML, guias do usuário, ajuda HTML do ATOK/NetFront e geração do pacote `bnupdate.tar.gz`).
+  1. `System PSBBN`: Arquivos centrais do SO do PS2 (diálogos XML, guias do usuário, ajuda HTML do ATOK/NetFront e geração do pacote `bbnupdate.tar.gz`).
   2. `Script PSBBN`: Strings da interface do instalador Linux/WSL (`eng.txt`) com aplicação rígida de limites de linha.
   3. `Launcher Windows`: Configuração do inicializador Windows, detecção automática de localidade e tradução dinâmica em tempo real para novas linhas.
   4. `Changelog Main`: Notas de lançamento oficiais do instalador e changelog mestre.
@@ -112,7 +112,7 @@ A suíte traduz, formata, verifica e empacota todo o sistema operacional PSBBN, 
 
 * **Compatibilidade Nativa com Hardware do PlayStation 2:**
   * **Arquitetura de Codificação Dupla:** Garante que todos os arquivos XML/HTML do PS2 sejam gravados em UTF-8 **sem BOM** (evitando travamentos no analisador XML do Emotion Engine), enquanto scripts PowerShell utilizam UTF-8 **com BOM** (evitando corrupção de páginas de código ANSI no Windows).
-  * **Injeção de Permissão Binária POSIX 0755:** Injeta permissões executáveis POSIX (`-rwxr-xr-x`) no `bnupdate.tar.gz` para `./opt0/bn/bin/bn` via manipulação direta de cabeçalhos tar em nível de bytes no PowerShell no Windows, resolvendo `Permission Denied (errno 13)` sem necessidade de WSL ou utilitários Linux.
+  * **Injeção de Permissão Binária POSIX 0755:** Injeta permissões executáveis POSIX (`-rwxr-xr-x`) no `bbnupdate.tar.gz` para `./opt0/bn/bin/bn` via manipulação direta de cabeçalhos tar em nível de bytes no PowerShell no Windows, resolvendo `Permission Denied (errno 13)` sem necessidade de WSL ou utilitários Linux.
 
 * **Reconstrução Inteligente de Guias do Usuário (`opt0/bn/script/guide`):**
   Concatena tags `<LINE>` fragmentadas em sentenças contínuas antes da tradução, reformatando pós-tradução com margens balanceadas ($\le 52$ caracteres), recuo suspenso de 2 espaços, dimensionamento dinâmico de `<TEXTAREA>` (`visible` e `scrollbar`), e zero palavras órfãs no final de linhas.
@@ -124,7 +124,7 @@ A suíte traduz, formata, verifica e empacota todo o sistema operacional PSBBN, 
   Protege marcas da comunidade PS2 (`Open PS2 Loader`, `APA-Jail`, `Save Application System`, `In-Game Reset`, `Virtual Memory Cards`, `VMC Groups`, `Game and App Installer`) e controles de hardware (`MAIN POWER`, `ON/STANDBY/RESET`) contra traduções literais absurdas em Tagalo, Árabe, Russo, Japonês, etc.
 
 * **Ajuste de Linha de Script ($\le 104$ caracteres):**
-  Algoritmo de 4 camadas de abreviação e recorte inteligente que garante que todas as 458 strings da interface de instalação caibam perfeitamente dentro das caixas de diálogo do Linux/WSL.
+  Algoritmo de 4 camadas de abreviação e recorte inteligente que garante que todas as strings da interface de instalação caibam perfeitamente dentro das caixas de diálogo do Linux/WSL.
 
 * **Sintaxe Impecável e Código Limpo:**
   100% dos scripts alcançam **0 erros no analisador sintático AST** verificado pelo compilador PowerShell, com base de código otimizada (~350 KB para o script mestre).
@@ -196,13 +196,31 @@ powershell.exe -ExecutionPolicy Bypass -File "Readme\Translate-README.ps1"
 
 ## 📜 Histórico de Versões (Changelog)
 
+### [v1.3.0] — 12/12/2026
+
+* **Fonte Oficial do System PSBBN (`Language Packs`):** Download automático via Codeload da pasta `eng/` do repositório `CosmicScale/PSBBN-Definitive-Project-Language-Packs`, com rastreamento de revisão `SHA-256` em `output/.source-version` e backup automático em `output/.history`.
+* **Nomes das Ferramentas e Banner Principal:** Nomes das 6 ferramentas padronizados em inglês nos 40 idiomas e `[ By Emerson Teles ]` exibido apenas no cabeçalho principal da suíte.
+* **Arquitetura Unificada:** As rotinas de download, extração e verificação da fonte inglesa foram unificadas diretamente em `PSBBN-Translator.ps1` e `System PSBBN/Translate-System-PSBBN.ps1`, sem arquivos auxiliares soltos.
+* **Progresso em Tempo Real (KB e KB/s):** Todos os downloads exibem barra percentual visual, tamanho recebido/total em `KB` e velocidade em tempo real em `KB/s`.
+* **Cancelamento Instantâneo com `Esc`:** Pressionar `Esc` durante downloads ou traduções cancela a operação imediatamente, remove arquivos parciais/temporários e retorna ao menu principal.
+* **Limpeza Automática de `input/`:** Fontes baixadas são removidas automaticamente após a conclusão ou cancelamento; arquivos locais de fallback e resultados em `output/` são preservados.
+* **Termos Protegidos e Interface Localizada:** Proteção garantida para `Ember`, `RetroAchievements` e `RiptOPL`, cabeçalhos e avisos localizados nos 40 idiomas e remoção de contagens fixas de linhas nas descrições.
+
+---
+
+### [v1.2.0] — 28/11/2026
+
+* **Proteção de Termos (Feedback do CosmicScale):** Adicionada proteção para impedir a tradução de `Ember` e `RetroAchievements` nos textos da documentação e da suíte.
+
+---
+
 ### [v1.1.0] — 28/09/2026
 
 * **🎮 Proteção dos Botões Físicos do Controle PlayStation (START e SELECT):**
   * Implementada diferenciação inteligente entre botões físicos de hardware e termos em linguagem natural em todos os 40 idiomas.
   * Botões em caixa alta (START, SELECT) e combinações de botões (SELECT + START + L1, L1 + ... + START) permanecem estritamente em inglês conforme gravados nos controles originais da Sony.
   * Frases e verbos em linguagem natural (To start a graphical interface..., Select which titles appear..., Start menu, Start Mode) continuam sendo traduzidos com total naturalidade e fluidez linguística.
-  * Adicionadas varreduras de segurança pós-tradução para evitar que expressões como otón START ou combinações de controle sejam traduzidas indevidamente para INICIO ou SELECCIONAR.
+  * Adicionadas varreduras de segurança pós-tradução para evitar que expressões como botón START ou combinações de controle sejam traduzidas indevidamente para INICIO ou SELECCIONAR.
 
 * **👤 Imunidade Absoluta ao Nome do Desenvolvedor (CosmicScale):**
   * O nome do desenvolvedor e engenheiro reverso upstream **CosmicScale** (ou **Cosmic Scale**) foi blindado em todos os 6 submódulos e na suíte mestre, impedindo qualquer tradução literal inadequada (ex.: *"Escala Cósmica"*, *"Kosmische Skala"*, *"Échelle Cosmique"*).
@@ -223,7 +241,7 @@ powershell.exe -ExecutionPolicy Bypass -File "Readme\Translate-README.ps1"
 
 ### [v1.0.0] — 25/09/2026
 * Lançamento oficial da Suíte de Tradução Multilíngue do PSBBN com suporte a 40 idiomas e 6 módulos integrados.
-* Injeção binária de permissões POSIX 0755 no pacote nupdate.tar.gz diretamente no Windows.
+* Injeção binária de permissões POSIX 0755 no pacote bnupdate.tar.gz diretamente no Windows.
 * Normalização universal de aspas em atributos XML com imunidade a apóstrofos e elisões em idiomas românicos.
 
 ## 👨‍💻 Créditos e Agradecimentos
