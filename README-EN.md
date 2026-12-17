@@ -11,7 +11,7 @@
 [![PlayStation 2](https://img.shields.io/badge/Platform-PlayStation%202-003791?logo=playstation&logoColor=white)](https://en.wikipedia.org/wiki/PlayStation_2)
 [![PSBBN](https://img.shields.io/badge/OS-PSBBN%20v0.32-blue.svg)](https://github.com/CosmicScale/PSBBN-Definitive-Project)
 [![Languages](https://img.shields.io/badge/Languages-40%20Supported-success.svg)](#-global-40-languages-matrix)
-[![Version](https://img.shields.io/badge/Version-v1.3.0-orange.svg)](#-version-history-changelog)
+[![Version](https://img.shields.io/badge/Version-v1.4.0-orange.svg)](#-version-history-changelog)
 [![PowerShell](https://img.shields.io/badge/PowerShell-5.1%20%2B-blue?logo=powershell&logoColor=white)](https://microsoft.com/powershell)
 [![Author](https://img.shields.io/badge/Author-Emerson%20Teles-blueviolet)](https://github.com/Emertels)
 
@@ -199,7 +199,7 @@ powershell.exe -ExecutionPolicy Bypass -File "Readme\Translate-README.ps1"
 
 ## 📜 Version History (Changelog)
 
-### [v1.3.0] — 2026-12-12
+### [v1.4.0] — 2026-12-12
 
 * **Official System PSBBN Source (`Language Packs`):** Automatic Codeload download of the `eng/` directory from `CosmicScale/PSBBN-Definitive-Project-Language-Packs`, tracking `SHA-256` revisions in `output/.source-version` with automatic backup in `output/.history`.
 * **Tool Names & Main Banner:** All 6 tool names standardized in English across all 40 languages, with `[ By Emerson Teles ]` shown exclusively on the main suite banner.

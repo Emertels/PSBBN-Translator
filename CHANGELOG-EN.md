@@ -4,6 +4,15 @@
 
 ---
 
+## [v1.4.0]
+
+* **Fixed `RetroAchievements` token shielding:** Replaced the previous placeholder (`XYZ_RETRO_ACHIEVEMENTS_XYZ`) with the opaque token `QZXRETROACHVQZX` across all modules (including the standalone `Script PSBBN` script), preventing Google Translate from altering the placeholder's internal spelling (such as `XYZ_RETRO_ACHIEVMENTS_XYZ` in Russian for keys `GAME_INSTALLER_89` and `GAME_INSTALLER_97`). Token restoration also accepts variants with or without the second `E` (`ACHIEVE?MENTS`).
+* **Context-aware Portuguese article rules (`pt` and `pt-pt`):** Added contextual rules in `Apply-TermReplacements` to insert the definite article where it reads naturally (`ativar/desativar/habilitar/configurar/usar o RetroAchievements`, `suporte ao RetroAchievements`, `selecionar/usar o OPL/Neutrino/Ember/RiptOPL`), while keeping short progress messages (such as `Instalando PS2 Linux...`) clean without unnecessary articles.
+* **Two-line bulleted language selection prompt (`•`) & v1.4.0 bump:** The language selection screen across all 7 scripts now displays two bulleted lines localized in all 40 languages (`• Choose one or more language options and press ENTER` and `• Example: 23,27`, without a space after the comma), and all script titles, `.bat`, and READMEs were updated to `v1.4.0` (`V1.4`).
+* **Cancellation notices (`Esc` & `X`) and automatic cleanup:** During downloads and translations, bulleted notices (`•`) always appear at the end of the progress block with distinct colors — `Esc` in yellow (`deletes the current downloaded file`), `X` in red (`deletes all downloaded language files from this session`, leaving other folders untouched), and a cyan notice that the original downloaded file will be automatically deleted after 100% translation completion.
+
+---
+
 ## [v1.3.0] — 2026-12-15
 
 * **System PSBBN source:** The suite downloads the public Codeload archive from the [PSBBN Definitive Project Language Packs repository](https://github.com/CosmicScale/PSBBN-Definitive-Project-Language-Packs), extracts only `eng/`, and uses those files as the source mapped to `opt0/bn/`. Codeload avoids relying on GitHub's anonymous REST API, which can return HTTP 403. If the download fails, a compatible local source can be used as a fallback.

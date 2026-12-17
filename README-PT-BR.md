@@ -196,7 +196,7 @@ powershell.exe -ExecutionPolicy Bypass -File "Readme\Translate-README.ps1"
 
 ## 📜 Histórico de Versões (Changelog)
 
-### [v1.3.0] — 12/12/2026
+### [v1.4.0] — 12/12/2026
 
 * **Fonte Oficial do System PSBBN (`Language Packs`):** Download automático via Codeload da pasta `eng/` do repositório `CosmicScale/PSBBN-Definitive-Project-Language-Packs`, com rastreamento de revisão `SHA-256` em `output/.source-version` e backup automático em `output/.history`.
 * **Nomes das Ferramentas e Banner Principal:** Nomes das 6 ferramentas padronizados em inglês nos 40 idiomas e `[ By Emerson Teles ]` exibido apenas no cabeçalho principal da suíte.

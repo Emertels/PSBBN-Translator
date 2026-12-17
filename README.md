@@ -13,7 +13,7 @@
 [![PlayStation 2](https://img.shields.io/badge/Platform-PlayStation%202-003791?logo=playstation&logoColor=white)](https://pt.wikipedia.org/wiki/PlayStation_2)
 [![PSBBN](https://img.shields.io/badge/SO-PSBBN%20v0.32-blue.svg)](https://github.com/CosmicScale/PSBBN-Definitive-Project)
 [![Idiomas](https://img.shields.io/badge/Idiomas-40%20Suportados-success.svg)](#-matriz-global-de-40-idiomas)
-[![Versão](https://img.shields.io/badge/Vers%C3%A3o-v1.3.0-orange.svg)](#-histórico-de-versões-changelog)
+[![Versão](https://img.shields.io/badge/Vers%C3%A3o-v1.4.0-orange.svg)](#-histórico-de-versões-changelog)
 [![PowerShell](https://img.shields.io/badge/PowerShell-5.1%20%2B-blue?logo=powershell&logoColor=white)](https://microsoft.com/powershell)
 [![Autor](https://img.shields.io/badge/Autor-Emerson%20Teles-blueviolet)](https://github.com/Emertels)
 
@@ -200,7 +200,7 @@ powershell.exe -ExecutionPolicy Bypass -File "Readme\Translate-README.ps1"
 
 ## 📜 Histórico de Versões (Changelog)
 
-### [v1.3.0] — 12/12/2026
+### [v1.4.0] — 12/12/2026
 
 * **Fonte Oficial do System PSBBN (`Language Packs`):** Download automático via Codeload da pasta `eng/` do repositório `CosmicScale/PSBBN-Definitive-Project-Language-Packs`, com rastreamento de revisão `SHA-256` em `output/.source-version` e backup automático em `output/.history`.
 * **Nomes das Ferramentas e Banner Principal:** Nomes das 6 ferramentas padronizados em inglês nos 40 idiomas e `[ By Emerson Teles ]` exibido apenas no cabeçalho principal da suíte.

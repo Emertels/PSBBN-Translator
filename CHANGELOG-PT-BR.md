@@ -4,6 +4,15 @@
 
 ---
 
+## [v1.4.0]
+
+* **Correção da blindagem de `RetroAchievements`:** Substituído o placeholder anterior (`XYZ_RETRO_ACHIEVEMENTS_XYZ`) pelo token opaco `QZXRETROACHVQZX` em todos os módulos (incluindo o script standalone `Script PSBBN`), evitando que o tradutor alterasse a grafia interna do token (como `XYZ_RETRO_ACHIEVMENTS_XYZ` em Russo nas chaves `GAME_INSTALLER_89` e `GAME_INSTALLER_97`). A restauração também passou a reconhecer variações com ou sem o segundo `E` (`ACHIEVE?MENTS`).
+* **Uso contextual de artigos em Português (`pt` e `pt-pt`):** Aplicadas regras contextuais em `Apply-TermReplacements` para inserir o artigo definido onde melhora a naturalidade (`ativar/desativar/habilitar/configurar/usar o RetroAchievements`, `suporte ao RetroAchievements`, `selecionar/usar o OPL/Neutrino/Ember/RiptOPL`), mantendo mensagens curtas de ação (como `Instalando PS2 Linux...`) limpas sem artigo desnecessário.
+* **Prompt de seleção de idiomas em duas linhas com marcadores (`•`):** A tela de seleção de idiomas nos 7 scripts agora exibe duas linhas organizadas com marcador à esquerda nos 40 idiomas (`• Escolha uma ou mais opções de idiomas e aperte ENTER` e `• Exemplo: 23,27`, sem espaço após a vírgula), além da atualização dos títulos e documentação para a versão `v1.4.0` (`V1.4`).
+* **Avisos de cancelamento (`Esc` e `X`) e limpeza automática:** Durante downloads e traduções, os avisos com marcadores (`•`) aparecem sempre ao final do bloco com cores distintas — `Esc` em amarelo (`exclui o arquivo atual baixado`), `X` em vermelho (`exclui todos os arquivos de idiomas baixados desta execução`, sem afetar outras pastas ou execuções anteriores) e o aviso em azul ciano de que o arquivo original baixado será excluído automaticamente após a conclusão de 100% da tradução.
+
+---
+
 ## [v1.3.0] — 15/12/2026
 
 * **Fonte do System PSBBN:** A suíte baixa o arquivo público Codeload do repositório [PSBBN Definitive Project Language Packs](https://github.com/CosmicScale/PSBBN-Definitive-Project-Language-Packs), extrai somente `eng/` e usa esses arquivos como base em `opt0/bn/`. O Codeload evita depender da API REST anônima do GitHub, que pode responder com erro 403. Se o download falhar, uma fonte local compatível pode ser usada como fallback.
