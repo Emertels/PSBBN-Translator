@@ -1,4 +1,4 @@
-﻿# AGENTS.md — Diretrizes para Agentes AutÃ´nomos de IA na Suíte de Tradução Multilíngue do PSBBN
+﻿# AGENTS.md — Diretrizes para Agentes Autônomos de IA na Suíte de Tradução Multilíngue do PSBBN
 
 Este documento define padrões arquiteturais, diretrizes técnicas e regras operacionais de segurança para agentes de IA autônomos (como Google Antigravity, Claude Code, Cursor e Codex) que modificam, executam ou estendem a **Suíte de Tradução Multilíngue do PSBBN**.
 
@@ -21,7 +21,7 @@ Este documento define padrões arquiteturais, diretrizes técnicas e regras oper
 
 ---
 
-## 2. Invariantes Críticas de Segurança (REGRAS OBRIGATÃ“RIAS)
+## 2. Invariantes Críticas de Segurança (REGRAS OBRIGATÓRIAS)
 
 Agentes autônomos que operam neste repositório DEVEM respeitar rigorosamente as 19 invariantes a seguir:
 
@@ -46,7 +46,7 @@ Agentes autônomos que operam neste repositório DEVEM respeitar rigorosamente a
   ```
 * Assegurar entidades XML válidas: `&amp;`, `&lt;`, `&gt;`, `&quot;` e `&apos;`.
 
-### 3. RECONSTRUÇÃO DE TEXTAREA EM GUIAS DO USUÃRIO E QUEBRA BALANCEADA
+### 3. RECONSTRUÇÃO DE TEXTAREA EM GUIAS DO USUÁRIO E QUEBRA BALANCEADA
 * Nos arquivos XML de guias do usuário (`opt0/bn/script/guide/*.xml`), o texto dentro de `<TEXTAREA>` frequentemente está dividido no meio de frases entre várias tags `<LINE>`.
 * Traduzir linhas individuais gera frases sem sentido. Os agentes DEVEM:
   1. Concatenar tags `<LINE>` quebradas em parágrafos completos.
@@ -55,7 +55,7 @@ Agentes autônomos que operam neste repositório DEVEM respeitar rigorosamente a
   4. Recalcular cabeçalhos de `<TEXTAREA>`:
      * Se total de linhas $\le 14$: `visible="N"` e `scrollbar="false"`.
      * Se total de linhas $> 14$: `visible="14"` e `scrollbar="true"`.
-* Ã‰ expressamente proibido deixar preposições isoladas ou palavras órfãs no final de linhas.
+* É expressamente proibido deixar preposições isoladas ou palavras órfãs no final de linhas.
 
 ### 4. INJEÇÃO DE PERMISSÃO BINÁRIA POSIX 0755 EM TAR.GZ NO WINDOWS
 * Quando a origem incluir `./opt0/bn/bin/bn`, o `bnupdate.tar.gz` gerado deve preservar a permissão POSIX executável (`-rwxr-xr-x` / octal `0755`). A sobreposição atual `eng/` do repositório Language Packs pode não conter esse binário; não o adicione nem o fabrique.
@@ -78,7 +78,7 @@ Agentes autônomos que operam neste repositório DEVEM respeitar rigorosamente a
 * Expressões de restauração DEVEM tolerar espaçamento inserido pelos tradutores (ex: `XYZICODE _ 0 _ XYZ`).
 * Uma **Varredura Final de Segurança** obrigatória deve ser executada em 100% das linhas traduzidas para garantir 0 tokens `XYZ_` restantes.
 
-### 6. ISOLAMENTO ABSOLUTO DE BLOCOS DE CÃ“DIGO (NENHUMA TRADUÇÃO DE COMANDOS)
+### 6. ISOLAMENTO ABSOLUTO DE BLOCOS DE CÓDIGO (NENHUMA TRADUÇÃO DE COMANDOS)
 * Linhas dentro de cercas de código (``` ou ~~~) representam comandos de terminal, scripts bash e caminhos do sistema (ex: `cd PSBBN-Definitive-Project`, `sudo apt update`, `./PSBBN-Definitive-Patch.sh`).
 * Os agentes DEVEM manter controle de estado `$inCodeFence`: todas as linhas dentro de blocos de código DEVEM permanecer 100% intocadas em inglês. Traduzir comandos bash quebra os scripts de instalação e é estritamente proibido.
 
@@ -91,31 +91,31 @@ Agentes autônomos que operam neste repositório DEVEM respeitar rigorosamente a
   * Francês: `## Menu Principal`
   * Alemão: `## Hauptmenü`
   * Italiano: `## Menu Principale`
-  * Russo: `## Ð“Ð»Ð°Ð²Ð½Ð¾Ðµ Ð¼ÐµÐ½ÑŽ`
-  * Japonês: `## ãƒ¡ã‚¤ãƒ³ãƒ¡ãƒ‹ãƒ¥ãƒ¼`
+  * Russo: `## Главное меню`
+  * Japonês: `## メインメニュー`
 
-### 8. SINCRONIZAÇÃO DE Ã‚NCORAS E REFERÃŠNCIAS CRUZADAS
-* Ã‚ncoras de cabeçalhos no Markdown (`#slug`) dependem de hífens ASCII minúsculos no GitHub. Ao localizar títulos, referências internas (`[Coleção de Jogos](#game-collection)`) devem sincronizar perfeitamente com o sumário.
+### 8. SINCRONIZAÇÃO DE ÂNCORAS E REFERÊNCIAS CRUZADAS
+* Âncoras de cabeçalhos no Markdown (`#slug`) dependem de hífens ASCII minúsculos no GitHub. Ao localizar títulos, referências internas (`[Coleção de Jogos](#game-collection)`) devem sincronizar perfeitamente com o sumário.
 * Os agentes devem garantir que todos os links internos de âncora funcionem sem links quebrados.
 
 ### 9. LIMITES RIGOROSOS DE LINHA NO SCRIPT PSBBN ($\le 104$ CARACTERES)
 * O terminal do instalador Linux renderiza diálogos com largura de tela de 104 caracteres. Linhas com mais de 104 caracteres quebram e corrompem o menu do instalador.
 * Agentes que modificam ou executam o `Script PSBBN` devem passar todas as strings traduzidas por `Fit-ScriptLineLength $str 104`, aplicando hifenização inteligente e quebra de espaços.
 
-### 10. EXPANSÃO DINÃ‚MICA AUTÃ”NOMA NO LAUNCHER WINDOWS
-* O `Launcher_Windows/` deve ser capaz de operar de forma autÃ´noma. Caso o script upstream adicione novas strings, o `Translate-Launcher-Windows.ps1` detecta automaticamente as chaves ausentes, traduz dinamicamente em tempo real para os 40 idiomas e integra ao arquivo final sem corromper blocos existentes.
+### 10. EXPANSÃO DINÂMICA AUTÔNOMA NO LAUNCHER WINDOWS
+* O `Launcher_Windows/` deve ser capaz de operar de forma autônoma. Caso o script upstream adicione novas strings, o `Translate-Launcher-Windows.ps1` detecta automaticamente as chaves ausentes, traduz dinamicamente em tempo real para os 40 idiomas e integra ao arquivo final sem corromper blocos existentes.
 
 ### 11. DOWNLOAD AUTOMÁTICO DAS FONTES OFICIAIS MAIS RECENTES DO GITHUB
 * Antes da tradução do System PSBBN, baixe o arquivo público do branch `main` de `CosmicScale/PSBBN-Definitive-Project-Language-Packs`, use somente o diretório `eng/` e mapeie seus arquivos para `opt0/bn/`.
 * Rastreie a árvore inglesa com uma impressão SHA-256 dos caminhos relativos e do conteúdo dos arquivos. Para esse download, use o arquivo público do codeload e evite a API REST anônima do GitHub.
 * Mantenha os arquivos ingleses baixados em uma área temporária de `input/` e remova-os após a tradução ou o cancelamento. Se o GitHub estiver indisponível, use uma fonte local de fallback em `input/`; não mantenha cache baixado entre execuções.
 
-### 12. GERAÇÃO LIMPA DE ARQUIVO ÃšNICO E SEPARAÇÃO ESTRITA (PT-BR vs PT-PT)
+### 12. GERAÇÃO LIMPA DE ARQUIVO ÚNICO E SEPARAÇÃO ESTRITA (PT-BR vs PT-PT)
 * Traduzir para Português (Brasil) gera exclusivamente `README-PT-BR.md`.
 * Traduzir para Português (Portugal) gera exclusivamente `README-PT-PT.md`.
 * Nomes antigos legados (`README-POR.md`, `README-PTT.md`) foram completamente eliminados. Vocabulário específico europeu (`ficheiros`, `aplicações`, `ecrã`) é aplicado estritamente ao `PT-PT`.
 
-### 13. LIMPEZA AUTOMÃTICA DE CACHE TEMPORÃRIO E PRESERVAÇÃO DO BANCO MESTRE
+### 13. LIMPEZA AUTOMÁTICA DE CACHE TEMPORÁRIO E PRESERVAÇÃO DO BANCO MESTRE
 * Ao concluir a tradução de lotes, os arquivos de cache de trabalho (`cache_*.json`) são excluídos automaticamente.
 * Bancos de dados permanentes como `Launcher_Windows/data/launcher_text_40langs.json` são preservados de forma rigorosa e protegidos contra exclusão.
 
@@ -136,16 +136,16 @@ Agentes autônomos que operam neste repositório DEVEM respeitar rigorosamente a
 * Todo download deve mostrar barra percentual quando o servidor informar o tamanho total, tamanho recebido e total em KB e velocidade em tempo real em KB/s. Não exiba o tamanho dos arquivos baixados em bytes.
 * Implementado via `PSBBNCancelMonitor` (Win32 `GetAsyncKeyState(0x1B)` / tecla `ESC`), `HttpWebRequest.Abort()`, `Throw-IfPSBBNCancelRequested`, `Write-DownloadProgress`, `Set-CurrentTranslationSourceSize` e `Register-DownloadedInputArtifact`: pressionar `ESC` interrompe o download ou a solicitação de tradução ativa, exclui arquivos parciais e fontes baixadas registradas e retorna ao menu principal. Uma nova tentativa inicia outro download do começo.
 
-### 19. NORMALIZAÇÃO UNIVERSAL DE ASPAS EM ATRIBUTOS XML E IMUNIDADE A APÃ“STROFOS/ELISÃ•ES
+### 19. NORMALIZAÇÃO UNIVERSAL DE ASPAS EM ATRIBUTOS XML E IMUNIDADE A APÓSTROFOS/ELISÕES
 * Em arquivos XML do PS2, atributos podem ser definidos com aspas simples (`value='...'`) ou aspas duplas (`value="..."`).
 * Em idiomas românicos (italiano, francês, catalão) e contrações em inglês, palavras contêm naturalmente apóstrofos e elisões (*d'accordo*, *l'avvio*, *dell'unità*, *c'è*, *l'album*, *d'autenticazione*, *l'élaboration*, *don't*).
 * Se um atributo delimitado por aspas simples contiver um apóstrofo não escapado (`value='D'accordo'`), o parser XML trata 'D' como o valor do atributo e dispara exceção: `"XmlException: 'accordo' is an unexpected token. Expecting white space"`.
 * **Regra:** Todos os atributos XML DEVEM ser normalizados para aspas duplas padrão (`name="..."`) durante a etapa de pré-reparo (`Repair-PsbbnXml` Regra 4) e durante as substituições de tradução por regex (`label=`, `value=`, `cross=`, etc.).
 * Dentro de atributos com aspas duplas, aspas duplas internas são escapadas como `&quot;`, colchetes angulares `<` como `&lt;`, e e-comerciais como `&amp;`, enquanto apóstrofos (`'`) permanecem caracteres nativos 100% válidos sem necessidade de fechamento prematuro ou poluição de entidades.
 
-### 19. PROTEÇÃO DOS BOTÃ•ES DO CONTROLE PLAYSTATION E NOME DO DESENVOLVEDOR (CosmicScale)
-* **Proteção do Nome do Desenvolvedor (`CosmicScale`):** `CosmicScale` (e `Cosmic Scale`) é o pseudÃ´nimo do desenvolvedor e engenheiro reverso que modou, montou e mantém o PSBBN Definitive Project. Ele NUNCA deve ser traduzido em nenhum idioma (evitando corrupções automáticas de motores de tradução como "Escala Cósmica", "Kosmische Skala", "Ã‰chelle Cosmique", "Scala Cosmica", etc.).
-* **Botões Físicos do Controle PlayStation (`START` e `SELECT`):** Os controles físicos de PlayStation possuem `START` e `SELECT` gravados em inglês no hardware em todas as regiões do mundo. Em textos localizados e instruções de jogos, os botões NUNCA devem ser traduzidos para o espanhol (`INICIO`, `SELECCIONAR`), português (`INICIAR`, `SELECIONAR`), francês (`DÃ‰MARRER`, `SÃ‰LECTIONNER`), alemão, italiano, etc.
+### 19. PROTEÇÃO DOS BOTÕES DO CONTROLE PLAYSTATION E NOME DO DESENVOLVEDOR (CosmicScale)
+* **Proteção do Nome do Desenvolvedor (`CosmicScale`):** `CosmicScale` (e `Cosmic Scale`) é o pseudônimo do desenvolvedor e engenheiro reverso que modou, montou e mantém o PSBBN Definitive Project. Ele NUNCA deve ser traduzido em nenhum idioma (evitando corrupções automáticas de motores de tradução como "Escala Cósmica", "Kosmische Skala", "Échelle Cosmique", "Scala Cosmica", etc.).
+* **Botões Físicos do Controle PlayStation (`START` e `SELECT`):** Os controles físicos de PlayStation possuem `START` e `SELECT` gravados em inglês no hardware em todas as regiões do mundo. Em textos localizados e instruções de jogos, os botões NUNCA devem ser traduzidos para o espanhol (`INICIO`, `SELECCIONAR`), português (`INICIAR`, `SELECIONAR`), francês (`DÉMARRER`, `SÉLECTIONNER`), alemão, italiano, etc.
 * **Diferenciação Inteligente (Botão vs Verbos/Menus em Frases Normais):** Verbos e termos de texto natural (`Select which titles appear...` -> `Selecione quais títulos...`, `To start a graphical interface...` -> `Para iniciar uma interface gráfica...`, `Start menu` -> `menu Iniciar` / `menú Inicio`, `Start Mode` -> `Modo de Inicialização`) devem ser traduzidos naturalmente. O isolamento de caixa alta (`-creplace '\bSTART\b'`, `-creplace '\bSELECT\b'`) protege os botões enquanto permite a tradução fluida de verbos em minúsculas/TitleCase, complementado por varreduras pós-tradução para combinações de botões (`SELECT + START`, `L1 + ... + START`) e qualificadores explícitos (`botón START`, `botão SELECT`).
 * **Código Inline (`XYZICODE`) e Linhas Espaçadoras HTML Puras:** Crases inline (`` `script.py` ``) devem ser armazenadas em memória sem marcação HTML (`<code>` / `<código>`), garantindo preservação literal do código e letras maiúsculas/minúsculas. Linhas espaçadoras puramente HTML (`<p></p>`, `<div></div>`) são ignoradas antes da tradução, prevenindo corrupção de tokens e erros de ganância em expressões regulares.
 
@@ -159,9 +159,9 @@ Cada arquivo traduzido deve seguir a terminologia padrão do ecossistema PlaySta
 | :--- | :--- | :--- |
 | **PSBBN Definitive Project** | Preservado em todos os 40 idiomas | *Projeto Definitivo PSBBN*, *Depinitibo Proyekto* |
 | **PSBBN Launcher for Windows** | Preservado em todos os 40 idiomas | *PSBBN Launcher para Windows* |
-| **CosmicScale** | Preservado sem tradução em todos os 40 idiomas | *Escala Cósmica*, *Kosmische Skala*, *Ã‰chelle Cosmique* |
-| **START (Botão do Controle)** | Preservado em inglês em combinações e controles | *INICIO*, *COMENZAR*, *INICIAR*, *DÃ‰MARRER* |
-| **SELECT (Botão do Controle)** | Preservado em inglês em combinações e controles | *SELECCIONAR*, *SELECIONAR*, *SÃ‰LECTIONNER* |
+| **CosmicScale** | Preservado sem tradução em todos os 40 idiomas | *Escala Cósmica*, *Kosmische Skala*, *Échelle Cosmique* |
+| **START (Botão do Controle)** | Preservado em inglês em combinações e controles | *INICIO*, *COMENZAR*, *INICIAR*, *DÉMARRER* |
+| **SELECT (Botão do Controle)** | Preservado em inglês em combinações e controles | *SELECCIONAR*, *SELECIONAR*, *SÉLECTIONNER* |
 | **Open PS2 Loader (OPL)** | Manter sem tradução em todos os idiomas | *Buksan ang PS2 Loader*, *Abrir PS2 Loader* |
 | **APA-Jail** | Manter sem tradução em todos os idiomas | *Kulungan ng APA*, *Cárcel APA*, *Prisão APA* |
 | **Ember** | Manter sem tradução em todos os idiomas | *Ascua*, *Brasa* |

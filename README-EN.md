@@ -238,7 +238,7 @@ powershell.exe -ExecutionPolicy Bypass -File "Readme\Translate-README.ps1"
 
 * **🏷️ Visual Identity and Version Bump (v1.1.0 / V1.1):**
   * Bumped suite version to **v1.1.0** (V1.1 in launcher batch and interactive console banners across all 40 languages).
-  * Updated Autonomous AI Agent Guidelines (AGENTS.md and AGENTS_PTBR.md) with the formal definition of Invariant 19.
+  * Updated Autonomous AI Agent Guidelines (AGENTS.md and AGENTS-PT-BR.md) with the formal definition of Invariant 19.
 
 ---
 
