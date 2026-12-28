@@ -239,7 +239,7 @@ powershell.exe -ExecutionPolicy Bypass -File "Readme\Translate-README.ps1"
 
 * **🏷️ Atualização da Identidade Visual e Versão da Suíte (v1.1.0 / V1.1):**
   * Versão da suíte atualizada para **v1.1.0** (V1.1 no executável batch e nos títulos de console de todos os 40 idiomas).
-  * Atualização completa das diretrizes para agentes autônomos (AGENTS.md e AGENTS_PTBR.md) com a inclusão formal da Invariante 19.
+  * Atualização completa das diretrizes para agentes autônomos (AGENTS.md e AGENTS-PT-BR.md) com a inclusão formal da Invariante 19.
 
 ---
 

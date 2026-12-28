@@ -89,10 +89,10 @@ Autonomous agents operating on this repository MUST strictly respect the followi
   * Portuguese (BR & PT): `## Menu Principal`
   * Spanish: `## Menú Principal`
   * French: `## Menu Principal`
-  * German: `## HauptmenÃ¼`
+  * German: `## Hauptmenü`
   * Italian: `## Menu Principale`
-  * Russian: `## Ð“Ð»Ð°Ð²Ð½Ð¾Ðµ Ð¼ÐµÐ½ÑŽ`
-  * Japanese: `## ãƒ¡ã‚¤ãƒ³ãƒ¡ãƒ‹ãƒ¥ãƒ¼`
+  * Russian: `## Главное меню`
+  * Japanese: `## メインメニュー`
 
 ### 8. ANCHOR & CROSS-REFERENCE SYNCHRONIZATION
 * Markdown heading anchors (`#slug`) generated on GitHub depend strictly on lowercase ASCII hyphens. When headers are localized, internal document links (`[Game Collection](#game-collection)`) must match localized header slugs or remain aligned with the target language table of contents.
@@ -145,8 +145,8 @@ Autonomous agents operating on this repository MUST strictly respect the followi
 * Inside double-quoted attributes, any double quotes are escaped as `&quot;`, angle brackets `<` as `&lt;`, and ampersands as `&amp;`, while apostrophes (`'`) remain 100% valid native characters without requiring premature attribute termination or entity bloat.
 
 ### 20. PLAYSTATION CONTROLLER BUTTONS & DEVELOPER NAME (CosmicScale) PROTECTION
-* **Developer Name Protection (`CosmicScale`):** `CosmicScale` (and `Cosmic Scale`) is the pseudonym of the developer who reverse-engineered, modded, and assembled the PSBBN Definitive Project. It MUST NEVER be translated into any language (preventing translation engine corruptions such as "Escala Cósmica", "Kosmische Skala", "Ã‰chelle Cosmique", "Scala Cosmica", etc.).
-* **PlayStation Controller Buttons (`START` & `SELECT`):** Physical Sony PlayStation 2 controllers have `START` and `SELECT` stamped in English on hardware across all regions worldwide. In localized texts, buttons MUST NEVER be translated into Spanish (`INICIO`, `SELECCIONAR`), Portuguese (`INICIAR`, `SELECIONAR`), French (`DÃ‰MARRER`, `SÃ‰LECTIONNER`), German, Italian, etc.
+* **Developer Name Protection (`CosmicScale`):** `CosmicScale` (and `Cosmic Scale`) is the pseudonym of the developer who reverse-engineered, modded, and assembled the PSBBN Definitive Project. It MUST NEVER be translated into any language (preventing translation engine corruptions such as "Escala Cósmica", "Kosmische Skala", "Échelle Cosmique", "Scala Cosmica", etc.).
+* **PlayStation Controller Buttons (`START` & `SELECT`):** Physical Sony PlayStation 2 controllers have `START` and `SELECT` stamped in English on hardware across all regions worldwide. In localized texts, buttons MUST NEVER be translated into Spanish (`INICIO`, `SELECCIONAR`), Portuguese (`INICIAR`, `SELECIONAR`), French (`DÉMARRER`, `SÉLECTIONNER`), German, Italian, etc.
 * **Intelligent Differentiation (Buttons vs Natural Verbs/Menus):** Natural English verbs and phrases (`Select which titles appear...` -> `Selecione quais títulos...`, `To start a graphical interface...` -> `Para iniciar uma interface gráfica...`, `Start menu` -> `menu Iniciar` / `menú Inicio`, `Start Mode` -> `Modo de Inicialização`) must translate naturally. All-caps matching (`-creplace '\bSTART\b'`, `-creplace '\bSELECT\b'`) protects button tokens while permitting lowercase/Title Case verbs to localize smoothly, fortified by post-translation regex sweeps for button combinations (`SELECT + START`, `L1 + ... + START`) and button qualifiers (`botón START`, `botão SELECT`).
 * **Inline Code (`XYZICODE`) & Pure HTML Spacers:** Inline backticks (`` `filename.py` ``) must be tokenized into memory without HTML tags (`<code>` / `<código>`), ensuring code contents and casing are 100% preserved. Pure HTML spacer lines (`<p></p>`, `<div></div>`) must be skipped before translation to prevent token corruption and regex greed bugs.
 
@@ -160,9 +160,9 @@ Every localized file must adhere to standard PlayStation 2 terminology and prote
 | :--- | :--- | :--- |
 | **PSBBN Definitive Project** | Preserved across all 40 languages | *Projeto Definitivo PSBBN*, *Depinitibo Proyekto* |
 | **PSBBN Launcher for Windows** | Preserved across all 40 languages | *PSBBN Launcher para Windows* |
-| **CosmicScale** | Preserved untranslated across all 40 languages | *Escala Cósmica*, *Kosmische Skala*, *Ã‰chelle Cosmique* |
-| **START (Controller Button)** | Preserved in English on button combos / controls | *INICIO*, *COMENZAR*, *INICIAR*, *DÃ‰MARRER* |
-| **SELECT (Controller Button)** | Preserved in English on button combos / controls | *SELECCIONAR*, *SELECIONAR*, *SÃ‰LECTIONNER* |
+| **CosmicScale** | Preserved untranslated across all 40 languages | *Escala Cósmica*, *Kosmische Skala*, *Échelle Cosmique* |
+| **START (Controller Button)** | Preserved in English on button combos / controls | *INICIO*, *COMENZAR*, *INICIAR*, *DÉMARRER* |
+| **SELECT (Controller Button)** | Preserved in English on button combos / controls | *SELECCIONAR*, *SELECIONAR*, *SÉLECTIONNER* |
 | **Open PS2 Loader (OPL)** | Keep untranslated across all languages | *Buksan ang PS2 Loader*, *Abrir PS2 Loader* |
 | **APA-Jail** | Keep untranslated across all languages | *Kulungan ng APA*, *Cárcel APA*, *Prisão APA* |
 | **Ember** | Keep untranslated across all languages | *Ascua*, *Brasa* |
